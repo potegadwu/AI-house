@@ -583,11 +583,6 @@
       <div class="xmas-eyebrow"><strong>MADEby</strong> <span>AI FILMS</span></div>
       <h1 class="xmas-title">CHRISTMAS <em>Off Script</em></h1>
       <p class="xmas-subtitle">Trzy krótkie formy świąteczne, od nas dla Was <span class="xmas-heart" aria-hidden="true">♥</span></p>
-      <div class="xmas-play-all-wrap">
-        <button type="button" class="xmas-play-all-btn" id="playAllBtn">
-          <span aria-hidden="true">▶</span> Obejrzyj wszystkie 3 filmy po kolei
-        </button>
-      </div>
     </header>
 
     <section class="xmas-grid" aria-label="Trzy filmy świąteczne">
@@ -699,7 +694,6 @@
       const closeBtn = document.getElementById('modalClose');
       const prevBtn = document.getElementById('prevFilmBtn');
       const nextBtn = document.getElementById('nextFilmBtn');
-      const playAllBtn = document.getElementById('playAllBtn');
       const endedOverlay = document.getElementById('endedOverlay');
       const endedLabel = document.getElementById('endedLabel');
       const endedNextBtn = document.getElementById('endedNextBtn');
@@ -748,10 +742,6 @@
         card.addEventListener('click', function () {
           openModal(parseInt(card.getAttribute('data-film-index'), 10));
         });
-      });
-
-      playAllBtn.addEventListener('click', function () {
-        openModal(0);
       });
 
       closeBtn.addEventListener('click', closeModal);
