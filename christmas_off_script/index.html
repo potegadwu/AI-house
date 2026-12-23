@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Christmas Off Script — MADEby AI Films</title>
+  <meta name="description" content="Trzy krótkie formy świąteczne, od nas dla Was. Wesołych Świąt — MADEby AI Films."/>
+  <link rel="canonical" href="https://films.madeby.agency/christmas_off_script"/>
+
+  <!-- Open Graph / WhatsApp / Social Preview -->
+  <meta property="og:title" content="CHRISTMAS Off Script — MADEby AI Films"/>
+  <meta property="og:description" content="Trzy krótkie formy świąteczne, od nas dla Was. Wesołych Świąt — MADEby AI."/>
+  <meta property="og:image" content="https://films.madeby.agency/christmas_off_script/assets/og-christmas-off-script.jpg"/>
+  <meta property="og:url" content="https://films.madeby.agency/christmas_off_script"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="MADEby AI House"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="CHRISTMAS Off Script — MADEby AI Films"/>
+  <meta name="twitter:description" content="Trzy krótkie formy świąteczne, od nas dla Was. Wesołych Świąt — MADEby AI."/>
+  <meta name="twitter:image" content="https://films.madeby.agency/christmas_off_script/assets/og-christmas-off-script.jpg"/>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600;1,700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../style.css?v=25"/>
+
+  <style>
+    :root {
+      --xmas-bg: #08120f;
+      --xmas-cream: #f6eedc;
+      --xmas-gold: #e2b56e;
+      --xmas-gold-soft: rgba(226, 181, 110, 0.25);
+      --xmas-card-bg: #0e1a16;
+      --xmas-border: rgba(246, 238, 220, 0.14);
+    }
+
+    body.xmas-page {
+      background-color: var(--xmas-bg);
+      color: var(--xmas-cream);
+      min-height: 100vh;
+    }
+
+    .xmas-section {
+      padding: 120px 24px 80px;
+      max-width: 1220px;
+      margin: 0 auto;
+    }
+
+    .xmas-header {
+      text-align: center;
+      margin-bottom: 42px;
+    }
+
+    .xmas-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(246, 238, 220, 0.78);
+      margin-bottom: 14px;
+    }
+
+    .xmas-eyebrow strong {
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: #ffffff;
+    }
+
+    .xmas-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2.3rem, 5.2vw, 4.4rem);
+      font-weight: 700;
+      line-height: 1.08;
+      margin: 0 0 16px;
+      color: var(--xmas-cream);
+      letter-spacing: 0.01em;
+    }
+
+    .xmas-title em {
+      font-style: italic;
+      font-weight: 600;
+      color: var(--xmas-gold);
+    }
+
+    .xmas-subtitle {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(1rem, 1.8vw, 1.2rem);
+      font-weight: 300;
+      color: rgba(246, 238, 220, 0.86);
+      margin: 0 auto;
+      max-width: 620px;
+    }
+
+    .xmas-heart {
+      color: var(--xmas-gold);
+      margin-left: 4px;
+    }
+
+    .xmas-play-all-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 26px 0 36px;
+    }
+
+    .xmas-play-all-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--xmas-cream);
+      color: #0b1411;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 28px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .xmas-play-all-btn:hover {
+      background: var(--xmas-gold);
+      transform: translateY(-2px);
+    }
+
+    /* 3 cards side-by-side on desktop */
+    .xmas-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      margin-bottom: 52px;
+    }
+
+    .xmas-card {
+      position: relative;
+      background: var(--xmas-card-bg);
+      border: 1px solid var(--xmas-border);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      text-align: left;
+      padding: 0;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .xmas-card:hover,
+    .xmas-card:focus-visible {
+      transform: translateY(-6px);
+      border-color: var(--xmas-gold);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+      outline: none;
+    }
+
+    .xmas-card-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background: #050a08;
+    }
+
+    .xmas-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.55s ease, filter 0.35s ease;
+    }
+
+    .xmas-card:hover .xmas-card-media img {
+      transform: scale(1.05);
+      filter: brightness(0.88);
+    }
+
+    .xmas-card-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 18, 15, 0.32) 0%, rgba(8, 18, 15, 0.05) 45%, rgba(8, 18, 15, 0.72) 100%);
+      pointer-events: none;
+    }
+
+    .xmas-card-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(8, 18, 15, 0.76);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(246, 238, 220, 0.22);
+      color: var(--xmas-gold);
+      font-family: 'Outfit', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .xmas-card-duration {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: rgba(8, 18, 15, 0.76);
+      backdrop-filter: blur(8px);
+      color: var(--xmas-cream);
+      font-family: 'Outfit', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .xmas-play-circle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: rgba(246, 238, 220, 0.92);
+      color: #0b1411;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+
+    .xmas-play-circle svg {
+      width: 24px;
+      height: 24px;
+      margin-left: 3px;
+      fill: currentColor;
+    }
+
+    .xmas-card:hover .xmas-play-circle {
+      transform: translate(-50%, -50%) scale(1.1);
+      background: var(--xmas-gold);
+    }
+
+    .xmas-card-footer {
+      padding: 18px 20px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .xmas-card-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--xmas-cream);
+      margin: 0;
+    }
+
+    .xmas-card-watch {
+      font-family: 'Outfit', sans-serif;
+      font-size: 13px;
+      color: var(--xmas-gold);
+      white-space: nowrap;
+      font-weight: 500;
+    }
+
+    .xmas-wishes {
+      text-align: center;
+      padding-top: 8px;
+    }
+
+    .xmas-wishes-heading {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+      color: var(--xmas-gold);
+      margin: 0 0 10px;
+      font-weight: 600;
+    }
+
+    .xmas-wishes-sign {
+      font-family: 'Outfit', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #ffffff;
+      margin: 0 0 28px;
+    }
+
+    .xmas-back-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .xmas-secondary-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      border: 1px solid var(--xmas-border);
+      color: var(--xmas-cream);
+      text-decoration: none;
+      font-family: 'Outfit', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .xmas-secondary-link:hover {
+      border-color: var(--xmas-gold);
+      color: var(--xmas-gold);
+      background: rgba(226, 181, 110, 0.08);
+    }
+
+    /* ============ LIGHTBOX MODAL ============ */
+    .xmas-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(4, 9, 7, 0.92);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .xmas-modal.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .xmas-modal-dialog {
+      width: 100%;
+      max-width: 980px;
+      background: #0c1713;
+      border: 1px solid rgba(246, 238, 220, 0.16);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .xmas-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      border-bottom: 1px solid rgba(246, 238, 220, 0.1);
+      gap: 12px;
+    }
+
+    .xmas-modal-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .xmas-modal-counter {
+      font-family: 'Outfit', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--xmas-gold);
+      background: rgba(226, 181, 110, 0.14);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .xmas-modal-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--xmas-cream);
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .xmas-modal-close {
+      background: rgba(246, 238, 220, 0.08);
+      border: 1px solid rgba(246, 238, 220, 0.16);
+      color: var(--xmas-cream);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .xmas-modal-close:hover {
+      background: rgba(226, 181, 110, 0.2);
+      border-color: var(--xmas-gold);
+    }
+
+    .xmas-modal-stage {
+      position: relative;
+      background: #000000;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .xmas-modal-video {
+      width: 100%;
+      max-height: 70vh;
+      display: block;
+      background: #000000;
+    }
+
+    .xmas-ended-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(8, 18, 15, 0.82);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .xmas-ended-overlay.is-visible {
+      display: flex;
+    }
+
+    .xmas-ended-label {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: 1.5rem;
+      color: var(--xmas-gold);
+      margin: 0;
+    }
+
+    .xmas-ended-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .xmas-modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      border-top: 1px solid rgba(246, 238, 220, 0.1);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .xmas-nav-btn {
+      background: rgba(246, 238, 220, 0.08);
+      border: 1px solid rgba(246, 238, 220, 0.16);
+      color: var(--xmas-cream);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .xmas-nav-btn:hover {
+      border-color: var(--xmas-gold);
+      color: var(--xmas-gold);
+    }
+
+    .xmas-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .xmas-dot {
+      background: rgba(246, 238, 220, 0.14);
+      border: 1px solid transparent;
+      color: rgba(246, 238, 220, 0.78);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .xmas-dot.is-active {
+      background: var(--xmas-gold);
+      color: #0b1411;
+      font-weight: 700;
+    }
+
+    @media (max-width: 900px) {
+      .xmas-section {
+        padding: 104px 18px 64px;
+      }
+
+      .xmas-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        max-width: 480px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .xmas-card-media {
+        aspect-ratio: 16 / 10;
+      }
+
+      .xmas-modal {
+        padding: 12px;
+      }
+
+      .xmas-modal-footer {
+        justify-content: center;
+      }
+
+      .xmas-dots {
+        order: -1;
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body class="subpage xmas-page">
+  <!-- ============ NAV ============ -->
+  <nav aria-label="Main navigation" id="navbar">
+    <a aria-label="AI House — wróć na główną" class="nav-logo" href="../index.html#hero">
+      <div class="logo-box">MADEby</div>
+      <span class="logo-sub">AI <span>House</span></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a data-en="Projects" data-pl="Realizacje" href="../index.html#realizacje">Realizacje</a></li>
+      <li><a data-en="Services" data-pl="Usługi" href="../uslugi.html">Usługi</a></li>
+      <li><a data-en="Beauty" data-pl="Beauty" href="../beauty.html">Beauty</a></li>
+      <li><a data-en="Real Estate" data-pl="Real Estate" href="../real-estate.html">Real Estate</a></li>
+      <li><a data-en="Founders" data-pl="Założyciele" href="../zalozyciele.html">Założyciele</a></li>
+      <li><a data-en="Contact" data-pl="Kontakt" href="../index.html#contact">Kontakt</a></li>
+    </ul>
+    <div class="nav-right">
+      <a aria-label="WhatsApp kontakt" class="nav-cta nav-whatsapp-only" href="https://wa.me/48793288299" id="navCta" rel="noopener noreferrer" target="_blank">
+        <svg class="whatsapp-icon" style="width: 24px; height: 24px; fill: currentColor;" viewBox="0 0 16 16"><path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.601 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"></path></svg>
+      </a>
+      <button aria-expanded="false" aria-label="Menu" class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ============ CHRISTMAS OFF SCRIPT ============ -->
+  <main class="xmas-section">
+    <header class="xmas-header">
+      <div class="xmas-eyebrow"><strong>MADEby</strong> <span>AI FILMS</span></div>
+      <h1 class="xmas-title">CHRISTMAS <em>Off Script</em></h1>
+      <p class="xmas-subtitle">Trzy krótkie formy świąteczne, od nas dla Was <span class="xmas-heart" aria-hidden="true">♥</span></p>
+      <div class="xmas-play-all-wrap">
+        <button type="button" class="xmas-play-all-btn" id="playAllBtn">
+          <span aria-hidden="true">▶</span> Obejrzyj wszystkie 3 filmy po kolei
+        </button>
+      </div>
+    </header>
+
+    <section class="xmas-grid" aria-label="Trzy filmy świąteczne">
+      <button type="button" class="xmas-card" data-film-index="0" aria-label="Obejrzyj film 1 z 3: The Great Escape">
+        <div class="xmas-card-media">
+          <img src="assets/poster-ucieczka.jpg" alt="The Great Escape — kadr z filmu"/>
+          <div class="xmas-card-gradient"></div>
+          <span class="xmas-card-badge">01 / 03</span>
+          <span class="xmas-card-duration">0:41</span>
+          <span class="xmas-play-circle" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </span>
+        </div>
+        <div class="xmas-card-footer">
+          <h2 class="xmas-card-title">The Great Escape</h2>
+          <span class="xmas-card-watch">Obejrzyj →</span>
+        </div>
+      </button>
+
+      <button type="button" class="xmas-card" data-film-index="1" aria-label="Obejrzyj film 2 z 3: The Morning After">
+        <div class="xmas-card-media">
+          <img src="assets/poster-santa.jpg" alt="The Morning After — kadr z filmu"/>
+          <div class="xmas-card-gradient"></div>
+          <span class="xmas-card-badge">02 / 03</span>
+          <span class="xmas-card-duration">0:57</span>
+          <span class="xmas-play-circle" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </span>
+        </div>
+        <div class="xmas-card-footer">
+          <h2 class="xmas-card-title">The Morning After</h2>
+          <span class="xmas-card-watch">Obejrzyj →</span>
+        </div>
+      </button>
+
+      <button type="button" class="xmas-card" data-film-index="2" aria-label="Obejrzyj film 3 z 3: Peace on Earth">
+        <div class="xmas-card-media">
+          <img src="assets/poster-bombka.jpg" alt="Peace on Earth — kadr z filmu"/>
+          <div class="xmas-card-gradient"></div>
+          <span class="xmas-card-badge">03 / 03</span>
+          <span class="xmas-card-duration">0:28</span>
+          <span class="xmas-play-circle" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </span>
+        </div>
+        <div class="xmas-card-footer">
+          <h2 class="xmas-card-title">Peace on Earth</h2>
+          <span class="xmas-card-watch">Obejrzyj →</span>
+        </div>
+      </button>
+    </section>
+
+    <section class="xmas-wishes">
+      <p class="xmas-wishes-heading">Wesołych Świąt</p>
+      <p class="xmas-wishes-sign">MADEby AI</p>
+      <div class="xmas-back-links">
+        <a class="xmas-secondary-link" href="../index.html#realizacje">Zobacz nasze realizacje</a>
+        <a class="xmas-secondary-link" href="../index.html#contact">Zamów film dla swojej marki</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ LIGHTBOX MODAL ============ -->
+  <div class="xmas-modal" id="xmasModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="xmas-modal-dialog">
+      <div class="xmas-modal-header">
+        <div class="xmas-modal-meta">
+          <span class="xmas-modal-counter" id="modalCounter">01 / 03</span>
+          <h2 class="xmas-modal-title" id="modalTitle">The Great Escape</h2>
+        </div>
+        <button type="button" class="xmas-modal-close" id="modalClose" aria-label="Zamknij odtwarzacz">&times;</button>
+      </div>
+
+      <div class="xmas-modal-stage">
+        <video class="xmas-modal-video" id="modalVideo" controls playsinline preload="metadata"></video>
+        <div class="xmas-ended-overlay" id="endedOverlay">
+          <p class="xmas-ended-label" id="endedLabel">Gotowy na kolejny film?</p>
+          <div class="xmas-ended-actions">
+            <button type="button" class="xmas-play-all-btn" id="endedNextBtn">Obejrzyj kolejny film →</button>
+            <button type="button" class="xmas-nav-btn" id="endedReplayBtn">Obejrzyj ponownie</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="xmas-modal-footer">
+        <button type="button" class="xmas-nav-btn" id="prevFilmBtn">← Poprzedni</button>
+        <div class="xmas-dots" role="tablist" aria-label="Wybierz film">
+          <button type="button" class="xmas-dot" data-dot-index="0">01 · The Great Escape</button>
+          <button type="button" class="xmas-dot" data-dot-index="1">02 · The Morning After</button>
+          <button type="button" class="xmas-dot" data-dot-index="2">03 · Peace on Earth</button>
+        </div>
+        <button type="button" class="xmas-nav-btn" id="nextFilmBtn">Następny →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-logo">
+        <div class="logo-box">MADEby</div>
+        <span class="logo-sub">AI <span>House</span></span>
+      </div>
+      <p class="footer-copy">© 2026 AI House — część madeby.agency. Wszelkie prawa zastrzeżone.</p>
+      <div style="margin-top: 10px;">
+        <a class="policy-link" href="../polityka-prywatnosci.html" style="color: rgba(255,255,255,0.5); font-size: 12px; text-decoration: none;">Polityka prywatności</a>
+      </div>
+      <div class="footer-right">
+        <div class="footer-socials">
+          <a class="social-link" href="https://www.linkedin.com/in/gosiaskorwider/" rel="noopener noreferrer" target="_blank">
+            <svg class="linkedin-icon" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"></path></svg>
+            <span>Gosia Skorwider</span>
+          </a>
+          <a class="social-link" href="https://www.linkedin.com/in/michalkobierzewski/" rel="noopener noreferrer" target="_blank">
+            <svg class="linkedin-icon" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"></path></svg>
+            <span>Michał Kobierzewski</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button aria-label="Wróć na górę" class="back-to-top" id="backToTop">↑</button>
+  <script src="../main.js?v=12"></script>
+  <script>
+    (function () {
+      const films = [
+        { title: 'The Great Escape', src: 'assets/ucieczka.mp4', poster: 'assets/poster-ucieczka.jpg' },
+        { title: 'The Morning After', src: 'assets/santa.mp4', poster: 'assets/poster-santa.jpg' },
+        { title: 'Peace on Earth', src: 'assets/bombka.mp4', poster: 'assets/poster-bombka.jpg' }
+      ];
+
+      let currentIndex = 0;
+
+      const modal = document.getElementById('xmasModal');
+      const video = document.getElementById('modalVideo');
+      const counter = document.getElementById('modalCounter');
+      const titleEl = document.getElementById('modalTitle');
+      const closeBtn = document.getElementById('modalClose');
+      const prevBtn = document.getElementById('prevFilmBtn');
+      const nextBtn = document.getElementById('nextFilmBtn');
+      const playAllBtn = document.getElementById('playAllBtn');
+      const endedOverlay = document.getElementById('endedOverlay');
+      const endedLabel = document.getElementById('endedLabel');
+      const endedNextBtn = document.getElementById('endedNextBtn');
+      const endedReplayBtn = document.getElementById('endedReplayBtn');
+      const dots = Array.from(document.querySelectorAll('[data-dot-index]'));
+      const cards = Array.from(document.querySelectorAll('[data-film-index]'));
+
+      function loadFilm(index, autoplay) {
+        currentIndex = (index + films.length) % films.length;
+        const film = films[currentIndex];
+        endedOverlay.classList.remove('is-visible');
+        counter.textContent = '0' + (currentIndex + 1) + ' / 0' + films.length;
+        titleEl.textContent = film.title;
+        video.poster = film.poster;
+        video.src = film.src;
+        video.load();
+
+        dots.forEach(function (dot, i) {
+          dot.classList.toggle('is-active', i === currentIndex);
+        });
+
+        if (autoplay) {
+          var playPromise = video.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(function () {});
+          }
+        }
+      }
+
+      function openModal(index) {
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        loadFilm(index, true);
+      }
+
+      function closeModal() {
+        video.pause();
+        endedOverlay.classList.remove('is-visible');
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      cards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          openModal(parseInt(card.getAttribute('data-film-index'), 10));
+        });
+      });
+
+      playAllBtn.addEventListener('click', function () {
+        openModal(0);
+      });
+
+      closeBtn.addEventListener('click', closeModal);
+
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeModal();
+      });
+
+      prevBtn.addEventListener('click', function () {
+        loadFilm(currentIndex - 1, true);
+      });
+
+      nextBtn.addEventListener('click', function () {
+        loadFilm(currentIndex + 1, true);
+      });
+
+      dots.forEach(function (dot) {
+        dot.addEventListener('click', function () {
+          loadFilm(parseInt(dot.getAttribute('data-dot-index'), 10), true);
+        });
+      });
+
+      video.addEventListener('ended', function () {
+        if (currentIndex < films.length - 1) {
+          endedLabel.textContent = 'Kolejny film: ' + films[currentIndex + 1].title;
+          endedNextBtn.textContent = 'Obejrzyj kolejny film →';
+          endedNextBtn.onclick = function () { loadFilm(currentIndex + 1, true); };
+        } else {
+          endedLabel.textContent = 'Wesołych Świąt od MADEby AI!';
+          endedNextBtn.textContent = 'Obejrzyj od pierwszego filmu';
+          endedNextBtn.onclick = function () { loadFilm(0, true); };
+        }
+        endedOverlay.classList.add('is-visible');
+      });
+
+      endedReplayBtn.addEventListener('click', function () {
+        endedOverlay.classList.remove('is-visible');
+        video.currentTime = 0;
+        video.play();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (!modal.classList.contains('is-open')) return;
+        if (e.key === 'Escape') closeModal();
+        if (e.key === 'ArrowRight') loadFilm(currentIndex + 1, true);
+        if (e.key === 'ArrowLeft') loadFilm(currentIndex - 1, true);
+      });
+    })();
+  </script>
+</body>
+</html>
