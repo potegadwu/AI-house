@@ -99,27 +99,54 @@
       margin-left: 4px;
     }
 
+    .xmas-inline-wishes {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 14px;
+      margin: 14px 0 18px;
+      flex-wrap: wrap;
+    }
+
+    .xmas-inline-wishes-heading {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+      color: var(--xmas-gold);
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .xmas-inline-wishes-sign {
+      font-family: 'Outfit', sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: #ffffff;
+      margin: 0;
+    }
+
     .xmas-play-all-wrap {
       display: flex;
       justify-content: center;
-      margin: 26px 0 36px;
+      margin: 0 0 8px;
     }
 
     .xmas-play-all-btn {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       background: var(--xmas-cream);
       color: #0b1411;
       border: none;
       border-radius: 999px;
-      padding: 13px 28px;
+      padding: 10px 24px;
       font-family: 'Outfit', sans-serif;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 600;
       cursor: pointer;
       transition: transform 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
     }
 
     .xmas-play-all-btn:hover {
@@ -583,6 +610,15 @@
       <div class="xmas-eyebrow"><strong>MADEby</strong> <span>AI FILMS</span></div>
       <h1 class="xmas-title">CHRISTMAS <em>Off Script</em></h1>
       <p class="xmas-subtitle">Trzy krótkie formy świąteczne, od nas dla Was <span class="xmas-heart" aria-hidden="true">♥</span></p>
+      <div class="xmas-inline-wishes">
+        <span class="xmas-inline-wishes-heading">Wesołych Świąt</span>
+        <span class="xmas-inline-wishes-sign">MADEby AI</span>
+      </div>
+      <div class="xmas-play-all-wrap">
+        <button type="button" class="xmas-play-all-btn" id="playAllBtn">
+          <span aria-hidden="true">▶</span> Obejrzyj trzy filmy
+        </button>
+      </div>
     </header>
 
     <section class="xmas-grid" aria-label="Trzy filmy świąteczne">
@@ -633,11 +669,6 @@
           <span class="xmas-card-watch">Obejrzyj →</span>
         </div>
       </button>
-    </section>
-
-    <section class="xmas-wishes">
-      <p class="xmas-wishes-heading">Wesołych Świąt</p>
-      <p class="xmas-wishes-sign">MADEby AI</p>
     </section>
   </main>
 
@@ -694,6 +725,7 @@
       const closeBtn = document.getElementById('modalClose');
       const prevBtn = document.getElementById('prevFilmBtn');
       const nextBtn = document.getElementById('nextFilmBtn');
+      const playAllBtn = document.getElementById('playAllBtn');
       const endedOverlay = document.getElementById('endedOverlay');
       const endedLabel = document.getElementById('endedLabel');
       const endedNextBtn = document.getElementById('endedNextBtn');
@@ -743,6 +775,12 @@
           openModal(parseInt(card.getAttribute('data-film-index'), 10));
         });
       });
+
+      if (playAllBtn) {
+        playAllBtn.addEventListener('click', function () {
+          openModal(0);
+        });
+      }
 
       closeBtn.addEventListener('click', closeModal);
 
