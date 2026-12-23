@@ -1,0 +1,11 @@
+{
+  "name": "christmas-off-script-stats",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-23",
+  "kv_namespaces": [
+    {
+      "binding": "CHRISTMAS_STATS",
+      "id": "87eaeaaf38af4ad8bc4af6c5b0b70904"
+    }
+  ]
+}

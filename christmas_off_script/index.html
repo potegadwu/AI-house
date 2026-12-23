@@ -793,10 +793,74 @@
   <script>
     (function () {
       const films = [
-        { title: 'The Great Escape', src: 'assets/ucieczka.mp4', poster: 'assets/poster-ucieczka.jpg' },
-        { title: 'The Morning After', src: 'assets/santa.mp4', poster: 'assets/poster-santa.jpg' },
-        { title: 'Peace on Earth', src: 'assets/bombka.mp4', poster: 'assets/poster-bombka.jpg' }
+        { id: 'ucieczka', title: 'The Great Escape', src: 'assets/ucieczka.mp4', poster: 'assets/poster-ucieczka.jpg' },
+        { id: 'santa', title: 'The Morning After', src: 'assets/santa.mp4', poster: 'assets/poster-santa.jpg' },
+        { id: 'bombka', title: 'Peace on Earth', src: 'assets/bombka.mp4', poster: 'assets/poster-bombka.jpg' }
       ];
+
+      const STATS_API = 'https://christmas-off-script-stats.potega-dwu.workers.dev';
+      const urlParams = new URLSearchParams(window.location.search);
+      const statsKey = urlParams.get('stats');
+
+      function trackEvent(eventName) {
+        if (statsKey) return;
+        try {
+          fetch(STATS_API + '/hit', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ event: eventName }),
+            keepalive: true
+          }).catch(function () {});
+        } catch (e) {}
+      }
+
+      // Track page visit
+      trackEvent('visit');
+
+      // Track YouTube share clicks
+      var ytButtons = Array.from(document.querySelectorAll('.xmas-yt-btn'));
+      ytButtons.forEach(function (btn, idx) {
+        if (films[idx]) {
+          btn.addEventListener('click', function () {
+            trackEvent('yt_' + films[idx].id);
+          });
+        }
+      });
+
+      // Secret stats panel (?stats=madeby2026)
+      if (statsKey) {
+        var panel = document.createElement('div');
+        panel.style.cssText = 'position:fixed;bottom:16px;right:16px;z-index:10000;background:#0b1713;border:1px solid #e2b56e;border-radius:14px;padding:18px 20px;color:#f6eedc;font-family:Outfit,sans-serif;font-size:14px;box-shadow:0 20px 50px rgba(0,0,0,0.7);max-width:340px;width:calc(100vw - 32px);';
+        panel.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;"><strong style="color:#e2b56e;letter-spacing:0.06em;text-transform:uppercase;font-size:12px;">Statystyki na żywo</strong><div style="display:flex;gap:8px;"><button id="statsRefreshBtn" style="background:rgba(246,238,220,0.1);border:1px solid rgba(246,238,220,0.2);color:#f6eedc;border-radius:6px;padding:3px 9px;font-size:12px;cursor:pointer;">Odśwież</button><button id="statsCloseBtn" style="background:none;border:none;color:#f6eedc;font-size:18px;line-height:1;cursor:pointer;">&times;</button></div></div><div id="statsBody">Ładowanie...</div>';
+        document.body.appendChild(panel);
+
+        function loadStats() {
+          var body = document.getElementById('statsBody');
+          body.textContent = 'Ładowanie...';
+          fetch(STATS_API + '/stats?key=' + encodeURIComponent(statsKey))
+            .then(function (r) {
+              if (!r.ok) throw new Error('Brak dostępu');
+              return r.json();
+            })
+            .then(function (d) {
+              body.innerHTML =
+                '<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(246,238,220,0.12);"><span>Wejścia na stronę</span><strong style="color:#e2b56e;font-size:16px;">' + (d.visit || 0) + '</strong></div>' +
+                '<div style="margin-top:10px;font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:rgba(246,238,220,0.6);">Odtworzenia filmów (YouTube)</div>' +
+                '<div style="display:flex;justify-content:space-between;padding:5px 0;"><span>01 · The Great Escape</span><strong>' + (d.play_ucieczka || 0) + ' <span style="color:rgba(246,238,220,0.55);font-weight:400;">(YT: ' + (d.yt_ucieczka || 0) + ')</span></strong></div>' +
+                '<div style="display:flex;justify-content:space-between;padding:5px 0;"><span>02 · The Morning After</span><strong>' + (d.play_santa || 0) + ' <span style="color:rgba(246,238,220,0.55);font-weight:400;">(YT: ' + (d.yt_santa || 0) + ')</span></strong></div>' +
+                '<div style="display:flex;justify-content:space-between;padding:5px 0;"><span>03 · Peace on Earth</span><strong>' + (d.play_bombka || 0) + ' <span style="color:rgba(246,238,220,0.55);font-weight:400;">(YT: ' + (d.yt_bombka || 0) + ')</span></strong></div>';
+            })
+            .catch(function () {
+              body.textContent = 'Nieprawidłowy kod dostępu lub błąd połączenia.';
+            });
+        }
+
+        document.getElementById('statsRefreshBtn').addEventListener('click', loadStats);
+        document.getElementById('statsCloseBtn').addEventListener('click', function () {
+          panel.remove();
+        });
+        loadStats();
+      }
 
       let currentIndex = 0;
 
@@ -818,6 +882,7 @@
       function loadFilm(index, autoplay) {
         currentIndex = (index + films.length) % films.length;
         const film = films[currentIndex];
+        trackEvent('play_' + film.id);
         endedOverlay.classList.remove('is-visible');
         counter.textContent = '0' + (currentIndex + 1) + ' / 0' + films.length;
         titleEl.textContent = film.title;
