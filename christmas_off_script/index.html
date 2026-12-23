@@ -162,6 +162,52 @@
       margin-bottom: 52px;
     }
 
+    .xmas-card-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .xmas-yt-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 12px;
+      background: rgba(246, 238, 220, 0.05);
+      border: 1px solid var(--xmas-border);
+      color: var(--xmas-cream);
+      text-decoration: none;
+      font-family: 'Outfit', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .xmas-yt-btn:hover,
+    .xmas-yt-btn:focus-visible {
+      transform: translateY(-2px);
+      border-color: var(--xmas-gold);
+      background: rgba(226, 181, 110, 0.1);
+      color: #ffffff;
+      outline: none;
+    }
+
+    .xmas-yt-icon {
+      width: 22px;
+      height: 16px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .xmas-yt-arrow {
+      color: var(--xmas-gold);
+      font-size: 13px;
+      margin-left: 2px;
+    }
+
     .xmas-card {
       position: relative;
       background: var(--xmas-card-bg);
@@ -636,47 +682,68 @@
     </header>
 
     <section class="xmas-grid" aria-label="Trzy filmy świąteczne">
-      <button type="button" class="xmas-card" data-film-index="0" aria-label="Obejrzyj film 1 z 3: The Great Escape">
-        <div class="xmas-card-media">
-          <img src="assets/poster-ucieczka.jpg?v=2" alt="The Great Escape — kadr z filmu"/>
-          <video class="xmas-card-video" muted loop playsinline preload="none" src="assets/ucieczka.mp4"></video>
-          <div class="xmas-card-gradient"></div>
-          <span class="xmas-card-badge">01 / 03</span>
-          <span class="xmas-card-duration">0:41</span>
-        </div>
-        <div class="xmas-card-footer">
-          <h2 class="xmas-card-title">The Great Escape</h2>
-          <span class="xmas-card-watch">Obejrzyj →</span>
-        </div>
-      </button>
+      <div class="xmas-card-col">
+        <button type="button" class="xmas-card" data-film-index="0" aria-label="Obejrzyj film 1 z 3: The Great Escape">
+          <div class="xmas-card-media">
+            <img src="assets/poster-ucieczka.jpg?v=2" alt="The Great Escape — kadr z filmu"/>
+            <video class="xmas-card-video" muted loop playsinline preload="none" src="assets/ucieczka.mp4"></video>
+            <div class="xmas-card-gradient"></div>
+            <span class="xmas-card-badge">01 / 03</span>
+            <span class="xmas-card-duration">0:41</span>
+          </div>
+          <div class="xmas-card-footer">
+            <h2 class="xmas-card-title">The Great Escape</h2>
+            <span class="xmas-card-watch">Obejrzyj →</span>
+          </div>
+        </button>
+        <a class="xmas-yt-btn" href="https://www.youtube.com/watch?v=SHSCriKJuOI" target="_blank" rel="noopener noreferrer" aria-label="Podziel się radością — otwórz The Great Escape na YouTube">
+          <svg class="xmas-yt-icon" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#FF0000"/><path d="M11.2 6v8l6.8-4-6.8-4z" fill="#FFFFFF"/></svg>
+          <span>Podziel się radością</span>
+          <span class="xmas-yt-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
 
-      <button type="button" class="xmas-card" data-film-index="1" aria-label="Obejrzyj film 2 z 3: The Morning After">
-        <div class="xmas-card-media">
-          <img src="assets/poster-santa.jpg?v=2" alt="The Morning After — kadr z filmu"/>
-          <video class="xmas-card-video" muted loop playsinline preload="none" src="assets/santa.mp4"></video>
-          <div class="xmas-card-gradient"></div>
-          <span class="xmas-card-badge">02 / 03</span>
-          <span class="xmas-card-duration">0:57</span>
-        </div>
-        <div class="xmas-card-footer">
-          <h2 class="xmas-card-title">The Morning After</h2>
-          <span class="xmas-card-watch">Obejrzyj →</span>
-        </div>
-      </button>
+      <div class="xmas-card-col">
+        <button type="button" class="xmas-card" data-film-index="1" aria-label="Obejrzyj film 2 z 3: The Morning After">
+          <div class="xmas-card-media">
+            <img src="assets/poster-santa.jpg?v=2" alt="The Morning After — kadr z filmu"/>
+            <video class="xmas-card-video" muted loop playsinline preload="none" src="assets/santa.mp4"></video>
+            <div class="xmas-card-gradient"></div>
+            <span class="xmas-card-badge">02 / 03</span>
+            <span class="xmas-card-duration">0:57</span>
+          </div>
+          <div class="xmas-card-footer">
+            <h2 class="xmas-card-title">The Morning After</h2>
+            <span class="xmas-card-watch">Obejrzyj →</span>
+          </div>
+        </button>
+        <a class="xmas-yt-btn" href="https://www.youtube.com/watch?v=atrPbMVy8_Q" target="_blank" rel="noopener noreferrer" aria-label="Podziel się radością — otwórz The Morning After na YouTube">
+          <svg class="xmas-yt-icon" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#FF0000"/><path d="M11.2 6v8l6.8-4-6.8-4z" fill="#FFFFFF"/></svg>
+          <span>Podziel się radością</span>
+          <span class="xmas-yt-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
 
-      <button type="button" class="xmas-card" data-film-index="2" aria-label="Obejrzyj film 3 z 3: Peace on Earth">
-        <div class="xmas-card-media">
-          <img src="assets/poster-bombka.jpg?v=2" alt="Peace on Earth — kadr z filmu"/>
-          <video class="xmas-card-video" muted loop playsinline preload="none" src="assets/bombka.mp4"></video>
-          <div class="xmas-card-gradient"></div>
-          <span class="xmas-card-badge">03 / 03</span>
-          <span class="xmas-card-duration">0:28</span>
-        </div>
-        <div class="xmas-card-footer">
-          <h2 class="xmas-card-title">Peace on Earth</h2>
-          <span class="xmas-card-watch">Obejrzyj →</span>
-        </div>
-      </button>
+      <div class="xmas-card-col">
+        <button type="button" class="xmas-card" data-film-index="2" aria-label="Obejrzyj film 3 z 3: Peace on Earth">
+          <div class="xmas-card-media">
+            <img src="assets/poster-bombka.jpg?v=2" alt="Peace on Earth — kadr z filmu"/>
+            <video class="xmas-card-video" muted loop playsinline preload="none" src="assets/bombka.mp4"></video>
+            <div class="xmas-card-gradient"></div>
+            <span class="xmas-card-badge">03 / 03</span>
+            <span class="xmas-card-duration">0:28</span>
+          </div>
+          <div class="xmas-card-footer">
+            <h2 class="xmas-card-title">Peace on Earth</h2>
+            <span class="xmas-card-watch">Obejrzyj →</span>
+          </div>
+        </button>
+        <a class="xmas-yt-btn" href="https://www.youtube.com/watch?v=sd7UafZH-vI" target="_blank" rel="noopener noreferrer" aria-label="Podziel się radością — otwórz Peace on Earth na YouTube">
+          <svg class="xmas-yt-icon" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#FF0000"/><path d="M11.2 6v8l6.8-4-6.8-4z" fill="#FFFFFF"/></svg>
+          <span>Podziel się radością</span>
+          <span class="xmas-yt-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
     </section>
   </main>
 
